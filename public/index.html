@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI CLI Hub</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/nm/@xterm/xterm/css/xterm.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <aside id="sidebar">
+    <div class="brand">⌁ AI CLI Hub</div>
+
+    <div class="new-session">
+      <div class="new-label">新建会话 · 项目目录</div>
+      <input id="cwd-input" class="cwd-input" list="project-list"
+             placeholder="项目目录(留空=家目录)" spellcheck="false" />
+      <datalist id="project-list"><!-- recent projects --></datalist>
+      <label id="yolo-toggle" class="yolo-toggle" title="启动时自动批准所有操作,不再逐次询问">
+        <input type="checkbox" id="yolo-check" />
+        <span>⚡ YOLO 自动批准</span>
+      </label>
+      <div id="agent-buttons" class="agent-buttons"><!-- filled by app.js --></div>
+      <div class="hint">在会话里按 <b>Ctrl+A</b> + <code>/resume</code> 可跨项目找历史对话</div>
+    </div>
+
+    <div class="sessions-label">会话</div>
+    <ul id="session-list"><!-- filled by app.js --></ul>
+
+    <div id="conn-status" class="conn-status">连接中…</div>
+  </aside>
+
+  <main id="main">
+    <div id="term-toolbar" class="hidden">
+      <button id="btn-esc" title="给当前会话发 Esc(停止当前回答)">⏹ 停止</button>
+      <button id="btn-ctrlc" title="给当前会话发 Ctrl+C(中断)">Ctrl+C</button>
+    </div>
+    <div id="terminals"><!-- one .term-wrap per session --></div>
+    <div id="empty" class="empty">
+      <div class="empty-logo">⌁</div>
+      <p>左侧点一个 agent 开个会话</p>
+      <p class="empty-sub">claude / gemini / codex 用各自的登录态,无需 API key</p>
+    </div>
+  </main>
+
+  <script src="/nm/@xterm/xterm/lib/xterm.js"></script>
+  <script src="/nm/@xterm/addon-fit/lib/addon-fit.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

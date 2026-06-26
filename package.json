@@ -1,0 +1,19 @@
+{
+  "name": "ai-cli-hub",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Local browser console to manage claude/gemini/codex CLI conversations",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/addon-serialize": "^0.14.0",
+    "@xterm/headless": "^6.0.0",
+    "@xterm/xterm": "^5.5.0",
+    "express": "^4.21.2",
+    "node-pty": "^1.0.0",
+    "ws": "^8.18.0"
+  }
+}
