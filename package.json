@@ -1,9 +1,9 @@
 {
-  "name": "ai-cli-hub",
+  "name": "cli-agent-hub",
   "version": "1.0.0",
   "private": false,
   "type": "module",
-  "description": "Local browser console to manage claude/gemini/codex CLI conversations",
+  "description": "Local browser console for managing Claude, Gemini, and Codex CLI agent sessions",
   "scripts": {
     "start": "node server.js"
   },

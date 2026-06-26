@@ -10,12 +10,14 @@ const cwdInput = document.getElementById('cwd-input');
 const projectListEl = document.getElementById('project-list');
 const yoloCheck = document.getElementById('yolo-check');
 
-const CWD_KEY = 'ai-cli-hub:last-cwd';
-const YOLO_KEY = 'ai-cli-hub:yolo';
+const CWD_KEY = 'cli-agent-hub:last-cwd';
+const YOLO_KEY = 'cli-agent-hub:yolo';
+const LEGACY_CWD_KEY = 'ai-cli-hub:last-cwd';
+const LEGACY_YOLO_KEY = 'ai-cli-hub:yolo';
 const CTRL_U = '\x15';
 const ESC = '\x1b';
-cwdInput.value = localStorage.getItem(CWD_KEY) || '';
-yoloCheck.checked = localStorage.getItem(YOLO_KEY) === '1';
+cwdInput.value = localStorage.getItem(CWD_KEY) || localStorage.getItem(LEGACY_CWD_KEY) || '';
+yoloCheck.checked = (localStorage.getItem(YOLO_KEY) || localStorage.getItem(LEGACY_YOLO_KEY)) === '1';
 yoloCheck.onchange = () => localStorage.setItem(YOLO_KEY, yoloCheck.checked ? '1' : '0');
 
 // Stop controls: send a control byte to the active session, then refocus it.

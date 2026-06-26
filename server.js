@@ -1,4 +1,4 @@
-// AI CLI Hub — local browser console to manage CLI agent conversations.
+// CLI Agent Hub — local browser console to manage CLI agent conversations.
 // Each session spawns a real CLI (claude/gemini/codex) in a PTY, so it uses
 // that tool's own login — no API key needed.
 
@@ -31,7 +31,10 @@ const AGENTS = {
 
 // Local persistence: keep the left-side session list + terminal history across
 // server restarts. Stored centrally (sessions span many projects).
-const DATA_DIR = path.join(process.env.HOME, '.ai-cli-hub');
+const DEFAULT_DATA_DIR = path.join(process.env.HOME, '.cli-agent-hub');
+const LEGACY_DATA_DIR = path.join(process.env.HOME, '.ai-cli-hub');
+const DATA_DIR = process.env.CLI_AGENT_HUB_DATA_DIR
+  || (fs.existsSync(DEFAULT_DATA_DIR) || !fs.existsSync(LEGACY_DATA_DIR) ? DEFAULT_DATA_DIR : LEGACY_DATA_DIR);
 const LIST_FILE = path.join(DATA_DIR, 'sessions.json');
 const snapFile = (id) => path.join(DATA_DIR, `${id}.snap`);
 try { fs.mkdirSync(DATA_DIR, { recursive: true }); } catch { /* ignore */ }
@@ -353,7 +356,7 @@ loadPersisted(); // restore the left-side list (as archived/dead sessions)
 setInterval(() => { for (const s of sessions.values()) persistSnap(s); }, 10000);
 
 server.listen(PORT, () => {
-  console.log(`\n  AI CLI Hub 已启动  →  http://localhost:${PORT}\n`);
+  console.log(`\n  CLI Agent Hub 已启动  →  http://localhost:${PORT}\n`);
   console.log(`  可管理的 agent: ${Object.keys(AGENTS).join(', ')}`);
   console.log(`  会话持久化目录: ${DATA_DIR}  (已恢复 ${sessions.size} 个会话)`);
   console.log(`  停止: Ctrl+C\n`);
