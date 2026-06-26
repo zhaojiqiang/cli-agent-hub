@@ -32,7 +32,7 @@ You do not need all three CLIs. Buttons are shown for the configured agents, but
 ## Install
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/cli-agent-hub.git
+git clone https://github.com/zhaojiqiang/cli-agent-hub.git
 cd cli-agent-hub
 npm install
 ```
@@ -124,7 +124,7 @@ Before publishing your fork or release:
 Create a GitHub repository and push:
 
 ```bash
-git remote add origin git@github.com:YOUR_USERNAME/cli-agent-hub.git
+git remote add origin git@github.com:zhaojiqiang/cli-agent-hub.git
 git push -u origin main
 ```
 
